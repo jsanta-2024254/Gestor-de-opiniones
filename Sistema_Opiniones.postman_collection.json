@@ -1,0 +1,217 @@
+{
+  "info": {
+    "name": "Sistema de Opiniones - Facebook Like",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3005/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "AUTH",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"correo@ejemplo.com\",\n  \"password\": \"tu_contraseña\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login con username",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"mi_username\",\n  \"password\": \"tu_contraseña\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Ver mi perfil",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/auth/profile"
+          }
+        },
+        {
+          "name": "Editar perfil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/auth/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nuevo Nombre\",\n  \"username\": \"nuevo_username\",\n  \"phone\": \"55551234\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cambiar contraseña",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/auth/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"contraseña_actual\",\n  \"newPassword\": \"nueva_contraseña\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "USUARIOS",
+      "item": [
+        {
+          "name": "Registrar usuario",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Juan Pérez\",\n  \"username\": \"juanperez\",\n  \"dpi\": \"1234567890101\",\n  \"address\": \"Zona 10, Guatemala\",\n  \"phone\": \"55551234\",\n  \"email\": \"juan@ejemplo.com\",\n  \"password\": \"Contraseña123!\",\n  \"jobName\": \"Ingeniero\",\n  \"monthlyIncome\": 5000\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUBLICACIONES",
+      "item": [
+        {
+          "name": "Listar publicaciones",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/publications"
+          }
+        },
+        {
+          "name": "Listar por categoría",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/publications?category=tecnologia&page=1&limit=5",
+              "query": [
+                { "key": "category", "value": "tecnologia" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "5" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ver publicación por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/publications/PUBLICATION_ID_AQUI"
+          }
+        },
+        {
+          "name": "Crear publicación",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/publications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Mi primera opinión\",\n  \"category\": \"Tecnología\",\n  \"content\": \"Creo que la IA está transformando el mundo de una manera increíble...\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar publicación",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/publications/PUBLICATION_ID_AQUI",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Título corregido\",\n  \"content\": \"Contenido actualizado con más información...\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar publicación",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/publications/PUBLICATION_ID_AQUI"
+          }
+        }
+      ]
+    },
+    {
+      "name": "COMENTARIOS",
+      "item": [
+        {
+          "name": "Ver comentarios de publicación",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/publications/PUBLICATION_ID_AQUI/comments"
+          }
+        },
+        {
+          "name": "Comentar en publicación",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/publications/PUBLICATION_ID_AQUI/comments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Muy buen punto, estoy de acuerdo contigo!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Editar comentario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{base_url}}/comments/COMMENT_ID_AQUI",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Comentario corregido con más detalle.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar comentario",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{base_url}}/comments/COMMENT_ID_AQUI"
+          }
+        }
+      ]
+    }
+  ]
+}
